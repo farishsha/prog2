@@ -1,6 +1,4 @@
 <?php
-// Automated HTTP tests for the Future Value Calculator.
-// The GitHub Actions workflow starts PHP's built-in web server before this file runs.
 
 $baseUrl = getenv('APP_URL') ?: 'http://127.0.0.1:8080';
 $passed = 0;
@@ -36,11 +34,17 @@ function check($name, $condition, $details = '') {
 }
 
 $html = postForm($baseUrl, '100', '5', '10');
-check('Valid calculation returns expected future value', strpos($html, '$162.89') !== false,
-      'Expected formatted future value $162.89');
+check(
+    'Valid calculation returns expected future value',
+    strpos($html, '$162.89') !== false,
+    'Expected formatted future value $162.89'
+);
 
-check('Results page displays current date', preg_match('/This calculation was done on \d{2}\/\d{2}\/\d{4}\./', strip_tags($html)) === 1,
-      'Expected a dynamically generated date in dd/mm/yyyy format');
+check(
+    'Results page displays current date',
+    preg_match('/This calculation was done on \d{2}\/\d{2}\/\d{4}\./', strip_tags($html)) === 1,
+    'Expected a dynamically generated date in dd/mm/yyyy format'
+);
 
 $html = postForm($baseUrl, '0', '5', '10');
 check('Zero investment is rejected', strpos($html, 'Investment must be greater than zero.') !== false);
